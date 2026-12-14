@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iron Tactics</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1a1a2e; font-family: system-ui, sans-serif; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #ui { position: fixed; inset: 0; pointer-events: none; z-index: 10; }
+  #ui > * { pointer-events: auto; }
+  .panel { background: rgba(20,20,35,0.95); border: 1px solid #3a3a5a; border-radius: 8px; padding: 12px; color: #e0e0f0; font-size: 13px; line-height: 1.5; }
+  #turnInfo { top: 12px; left: 12px; min-width: 180px; }
+  #unitInfo { top: 12px; right: 12px; min-width: 200px; max-width: 280px; }
+  #actionBar { bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .btn { background: #2a2a4a; border: 1px solid #4a4a6a; color: #e0e0f0; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 12px; transition: all 0.15s; }
+  .btn:hover:not(:disabled) { background: #3a3a5a; border-color: #5a5a7a; }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn.primary { background: #3a5a3a; border-color: #4a7a4a; }
+  .btn.primary:hover:not(:disabled) { background: #4a6a4a; }
+  .btn.danger { background: #5a3a3a; border-color: #7a4a4a; }
+  .stat { display: inline-block; margin-right: 10px; }
+  .stat-label { color: #8a8a9a; }
+  .stat-value { color: #aaffaa; font-weight: bold; }
+  .unit-type { text-transform: uppercase; font-size: 10px; letter-spacing: 0.5px; color: #aaaacc; }
+  .unit-name { font-weight: bold; font-size: 14px; margin-bottom: 4px; }
+  .hp-bar { height: 6px; background: #2a2a4a; border-radius: 3px; overflow: hidden; margin-top: 4px; }
+  .hp-fill { height: 100%; background: linear-gradient(90deg, #4a8a4a, #8acc88); transition: width 0.2s; }
+  #log { bottom: 12px; left: 12px; right: 12px; max-height: 120px; overflow-y: auto; display: none; }
+  .log-entry { padding: 2px 8px; border-bottom: 1px solid #2a2a4a; font-size: 11px; color: #b0b0c0; }
+  .log-entry.player { color: #88cc88; }
+  .log-entry.enemy { color: #cc8888; }
+  .log-entry.system { color: #88aacc; }
+  #menu { position: fixed; inset: 0; background: rgba(10,10,20,0.98); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 100; gap: 20px; }
+  #menu h1 { font-size: 48px; margin: 0; background: linear-gradient(180deg, #e0e0f0, #8a8acc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 0 0 40px rgba(100,100,200,0.3); }
+  #menu .btn { font-size: 16px; padding: 14px 40px; min-width: 240px; }
+  #menu.hidden { display: none; }
+  #victory { position: fixed; inset: 0; background: rgba(10,10,20,0.95); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 100; gap: 20px; display: none; }
+  #victory.show { display: flex; }
+  #victory h1 { font-size: 48px; margin: 0; }
+  #victory.victory h1 { background: linear-gradient(180deg, #88ff88, #44aa44); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  #victory.defeat h1 { background: linear-gradient(180deg, #ff8888, #aa4444); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  @media (max-width: 768px) {
+    #unitInfo { top: auto; bottom: 100px; right: 12px; max-width: none; }
+    #turnInfo { top: 12px; left: 12px; right: 12px; min-width: auto; }
+  }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Iron Tactics: Turn-based tactics game"></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<div id="ui">
+  <div id="turnInfo" class="panel" aria-live="polite"></div>
+  <div id="unitInfo" class="panel" aria-live="polite"></div>
+  <div id="actionBar" class="panel" role="group" aria-label="Actions"></div>
+  <div id="log" class="panel" role="log" aria-live="polite"></div>
+</div>
+<div id="menu">
+  <h1>IRON TACTICS</h1>
+  <button id="startBtn" class="btn primary">Start Campaign</button>
+  <button id="skirmishBtn" class="btn">Quick Skirmish</button>
+</div>
+<div id="victory">
+  <h1></h1>
+  <button id="replayBtn" class="btn primary">Play Again</button>
+  <button id="menuBtn" class="btn">Main Menu</button>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
